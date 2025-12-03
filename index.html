@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barışalım ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6ee;
+      padding-top: 80px;
+    }
+    h1 { font-size: 28px; }
+    #buttons { margin-top: 40px; }
+
+    button {
+      padding: 15px 30px;
+      font-size: 22px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #yesBtn { background: #ff4d79; color: white; transition: all 0.3s ease; }
+    #noBtn { background: #999; color: white; position: relative; }
+
+    #waBtn {
+      margin-top: 25px;
+      padding: 15px 30px;
+      background: #25D366;
+      color: white;
+      font-size: 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Benimle Barışmak İster misin? ❤️</h1>
+
+<div id="buttons">
+  <button id="yesBtn">Evet</button>
+  <button id="noBtn">Hayır</button>
+</div>
+
+<h2 id="finalText" style="margin-top:40px; font-size:30px; display:none; color:#d1005d;"></h2>
+
+<a id="waBtn" href="https://wa.me/905315956734?text=Seni%20çok%20seviyorum%20kraliçem%20❤️">WhatsApp'tan Yaz ❤️</a>
+
+<script>
+  let yesBtn = document.getElementById("yesBtn");
+  let noBtn = document.getElementById("noBtn");
+  let finalText = document.getElementById("finalText");
+  let waBtn = document.getElementById("waBtn");
+  let yesSize = 22;
+  let noClicks = 0;
+
+  noBtn.addEventListener("mouseover", () => {
+    noClicks++;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 70 + "%";
+    noBtn.style.top = Math.random() * 70 + "%";
+
+    yesSize += 8;
+    yesBtn.style.fontSize = yesSize + "px";
+
+    if (noClicks === 10) {
+      noBtn.style.display = "none";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    finalText.innerText = "Seni Seviyorum Kraliçem ❤️";
+    finalText.style.display = "block";
+    waBtn.style.display = "inline-block";
+  });
+</script>
+
+</body>
+</html>
